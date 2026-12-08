@@ -6,8 +6,8 @@ set -Eeuo pipefail
 # On désactive le dépôt implicite de live-build, puis on ajoute explicitement
 # le dépôt Debian correct dans config/archives/.
 #
-# ca-certificates est inclus dès le bootstrap : le dépôt de sécurité HTTPS
-# doit être vérifiable avant l'installation des paquets du système live.
+# Les dépôts Debian sont configurés en HTTP ; APT vérifie toujours les
+# signatures des métadonnées et des paquets avec le trousseau Debian.
 # Les firmwares nécessaires sont déclarés explicitement dans les listes
 # de paquets ; on désactive donc la détection automatique de live-build,
 # qui tente de télécharger un ancien index Contents à une URL invalide.
@@ -19,7 +19,6 @@ lb config noauto \
   --binary-images iso-hybrid \
   --archive-areas "main contrib non-free non-free-firmware" \
   --security false \
-  --debootstrap-options "--include=ca-certificates" \
   --firmware-chroot false \
   --debian-installer false \
   --bootappend-live "boot=live components username=jaxon hostname=jaxonos"
