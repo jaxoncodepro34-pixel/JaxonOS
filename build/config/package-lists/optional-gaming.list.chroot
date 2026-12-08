@@ -1,0 +1,4 @@
+# Optional packages; do not add to the default lightweight ISO.
+wine
+winetricks
+lutris
