@@ -1,0 +1,8 @@
+PRETTY_NAME="JaxonOS 1.0.0 (development)"
+NAME="JaxonOS"
+VERSION="1.0.0"
+VERSION_ID="1.0.0"
+ID=jaxonos
+ID_LIKE=debian
+HOME_URL="https://github.com/jaxoncodepro34-pixel/JaxonOS"
+SUPPORT_URL="https://github.com/jaxoncodepro34-pixel/JaxonOS/issues"
