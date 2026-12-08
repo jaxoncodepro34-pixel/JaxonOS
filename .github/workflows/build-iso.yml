@@ -1,0 +1,31 @@
+name: JaxonOS build
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "build/**"
+      - ".github/workflows/build-iso.yml"
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    container:
+      image: debian:trixie
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build dependencies
+        run: |
+          apt-get update
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends live-build debootstrap xorriso squashfs-tools dosfstools mtools rsync ca-certificates
+      - name: Check repository scripts
+        run: bash tests/check-repo.sh
+      - name: Build live ISO
+        run: |
+          lb config --mode debian --distribution trixie --architectures amd64 --binary-images iso-hybrid --archive-areas "main contrib non-free non-free-firmware" --debian-installer false --bootappend-live "boot=live components username=jaxon hostname=jaxonos"
+          lb build
+      - name: Upload ISO
+        uses: actions/upload-artifact@v4
+        with:
+          name: jaxonos-live-iso
+          path: "*.iso"
+          if-no-files-found: error
