@@ -1,0 +1,6 @@
+/build/chroot/
+/build/binary/
+/build/.build/
+/dist/
+*.iso
+*.iso.sha256
