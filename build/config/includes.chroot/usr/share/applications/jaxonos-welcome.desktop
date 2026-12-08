@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Bienvenue sur JaxonOS
+Comment=Informations sur le système JaxonOS
+Exec=xdg-open https://github.com/jaxoncodepro34-pixel/JaxonOS
+Icon=help-about
+Terminal=false
+Categories=System;
