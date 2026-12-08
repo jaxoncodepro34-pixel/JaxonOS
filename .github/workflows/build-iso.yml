@@ -17,10 +17,17 @@ jobs:
           sudo apt-get install -y live-build debootstrap xorriso squashfs-tools dosfstools mtools rsync
       - name: Check repository scripts
         run: bash tests/check-repo.sh
-      - name: Configure and build Debian 13 live ISO
+      - name: Configure Debian 13 and build live ISO
         working-directory: build
         run: |
-          sudo lb config
+          sudo lb config noauto \
+            --mode debian \
+            --distribution trixie \
+            --architectures amd64 \
+            --binary-images iso-hybrid \
+            --archive-areas "main contrib non-free non-free-firmware" \
+            --debian-installer false \
+            --bootappend-live "boot=live components username=jaxon hostname=jaxonos"
           sudo lb build
       - name: Upload ISO
         uses: actions/upload-artifact@v4
