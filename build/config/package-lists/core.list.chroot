@@ -1,0 +1,11 @@
+sudo
+systemd-sysv
+live-boot
+live-config
+live-config-systemd
+network-manager
+network-manager-gnome
+firmware-linux
+firmware-linux-nonfree
+firmware-iwlwifi
+firmware-atheros
