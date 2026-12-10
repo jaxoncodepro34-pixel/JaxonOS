@@ -2,6 +2,10 @@
 set -Eeuo pipefail
 
 # Configuration commune de JaxonOS pour Debian 13 Trixie.
+# Le backend live-config et le système d'initialisation doivent être systemd.
+# On le précise explicitement pour éviter que live-build génère une liste
+# de paquets sysvinit incompatible avec systemd-sysv.
+#
 # Le dépôt de sécurité Trixie utilise la suite « trixie-security ».
 # On désactive le dépôt implicite de live-build, puis on ajoute explicitement
 # le dépôt Debian correct dans config/archives/.
@@ -16,6 +20,7 @@ lb config noauto \
   --mode debian \
   --distribution trixie \
   --architectures amd64 \
+  --initsystem systemd \
   --binary-images iso-hybrid \
   --archive-areas "main contrib non-free non-free-firmware" \
   --security false \
