@@ -19,6 +19,7 @@ sudo lb config noauto \
   --binary-images iso-hybrid \
   --archive-areas "main contrib non-free non-free-firmware" \
   --security false \
+  --apt-recommends false \
   --firmware-chroot false \
   --debian-installer false \
   --bootappend-live "boot=live components username=jaxon hostname=jaxonos"
